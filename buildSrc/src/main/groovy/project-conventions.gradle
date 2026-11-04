@@ -38,6 +38,7 @@ tasks.named('test') {
 }
 
 spotless {
+    lineEndings = 'UNIX'
     java {
         importOrder()
         removeUnusedImports()
