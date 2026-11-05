@@ -84,7 +84,7 @@ Quietly changing someone's pay is worse than rejecting it, so I turned both off 
 
 -> `contractTerminationDate` is always in the JSON, as `null` when not set.
 
--> The request bodies are records (OCP 17, Chapter 7), because they never change. `EmployeeModel` is a normal class
+-> The request bodies are records, because they never change. `EmployeeModel` is a normal class
    because the `Employee` interface needs setters and record fields are final.
 
 **Concurrency:** Spring handles requests on several threads, so the employees live in a `ConcurrentHashMap` instead of a
