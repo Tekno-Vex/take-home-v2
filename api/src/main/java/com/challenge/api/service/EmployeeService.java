@@ -78,7 +78,7 @@ public class EmployeeService {
         return employee;
     }
 
-    /** Each filter is skipped when its value is null. */
+    /** Each filter (status and email) is skipped when its value is null. */
     public List<Employee> searchEmployees(EmploymentStatus status, String email) {
         Instant now = Instant.now();
         List<Employee> result = new ArrayList<>();
@@ -95,8 +95,8 @@ public class EmployeeService {
 
     public EmployeeSummary getSummary() {
         Instant now = Instant.now();
-        long active = 0;
-        long terminated = 0;
+        int active = 0;
+        int terminated = 0;
         for (Employee employee : employees.values()) {
             if (EmploymentStatus.of(employee, now) == EmploymentStatus.ACTIVE) {
                 active++;
